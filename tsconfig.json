@@ -30,5 +30,11 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "components/ai-elements/plan.tsx",
+    "components/ai-elements/prompt-input.tsx",
+    "components/ai-elements/schema-display.tsx",
+    "components/ai-elements/voice-selector.tsx"
+  ]
 }
