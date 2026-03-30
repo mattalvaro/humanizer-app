@@ -1,6 +1,6 @@
 "use server";
 
-import { generateText, Output } from "ai";
+import { generateObject } from "ai";
 import { scoreSchema, type ScoreResult } from "@/lib/schemas";
 import { SCORE_SYSTEM_PROMPT } from "@/lib/prompts";
 
@@ -9,11 +9,11 @@ export async function scoreText(text: string): Promise<ScoreResult> {
     throw new Error("Text is required");
   }
 
-  const { object } = await generateText({
+  const { object } = await generateObject({
     model: "anthropic/claude-sonnet-4.6",
     system: SCORE_SYSTEM_PROMPT,
     prompt: `Analyze the following text for AI writing patterns:\n\n${text}`,
-    output: Output.object({ schema: scoreSchema }),
+    schema: scoreSchema,
   });
 
   return object;
