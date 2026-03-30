@@ -25,7 +25,7 @@ describe("scoreText", () => {
     };
 
     mockGenerateText.mockResolvedValueOnce({
-      object: mockResult,
+      output: mockResult,
     } as never);
 
     const result = await scoreText("This text delves into the landscape of AI.");
